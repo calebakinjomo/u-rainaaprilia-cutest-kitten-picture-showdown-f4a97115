@@ -225,12 +225,16 @@ fillShape(744, 470, 844, 575, sdCircle(796, 522, 34), () => [C.cream, 1]);
 fillShape(300, 470, 405, 530, sdEllipse(352, 500, 44, 25), () => [C.blush, 0.32]);
 fillShape(619, 470, 724, 530, sdEllipse(672, 500, 44, 25), () => [C.blush, 0.32]);
 
-// ---------- 6. eyes: huge, dark, glossy ----------
+// ---------- 6. eyes: huge, dark, glossy, with a warm honey rim ----------
 for (const ex of [410, 614]) {
+  // warm honey rim so the eyes read soft and warm, not flat black
+  fillShape(ex - 64, 350, ex + 64, 500, sdEllipse(ex, 425, 57, 67), () => [rgb("#B4763F"), 1]);
   fillShape(ex - 60, 355, ex + 60, 495, sdEllipse(ex, 425, 52, 62), () => [C.eyeDark, 1]);
-  // big upper-left catchlight + tiny lower one
-  fillShape(ex - 40, 370, ex + 5, 425, sdCircle(ex - 18, 400, 17), () => [rgb("#FFFFFF"), 1]);
-  fillShape(ex - 5, 435, ex + 30, 470, sdCircle(ex + 20, 452, 7), () => [rgb("#FFFFFF"), 0.95]);
+  // big upper-left catchlight + tiny lower one (slightly larger than before)
+  fillShape(ex - 40, 368, ex + 8, 428, sdCircle(ex - 18, 400, 19), () => [rgb("#FFFFFF"), 1]);
+  fillShape(ex - 5, 435, ex + 32, 472, sdCircle(ex + 20, 452, 8), () => [rgb("#FFFFFF"), 0.95]);
+  // small warm amber glint under the main catchlight
+  fillShape(ex - 34, 408, ex - 8, 434, sdCircle(ex - 22, 421, 6), () => [rgb("#F2C078"), 0.9]);
 }
 
 // ---------- 7. nose + mouth ----------
